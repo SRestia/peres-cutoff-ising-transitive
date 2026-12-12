@@ -8,7 +8,7 @@ This repository contains a proof of **Conjecture 1 of Levin, Luczak and Peres** 
 
 The paper proves worst-case total-variation cutoff, with a window of order n for uniform random scan (bounded window with rate one at each site). Degrees and couplings may vary, and disconnected graphs are handled. All constants are non-constructive, so the window bounds are qualitative.
 
-[Paper (Markdown)](paper/peres-cutoff-ising.md) · [Verification record](verification/README.md) · [Numerical checks](numerics/README.md)
+[Paper (PDF)](paper/peres-cutoff-ising.pdf) · [Markdown](paper/peres-cutoff-ising.md) · [Verification record](verification/README.md) · [Numerical checks](numerics/README.md)
 
 ## What has and has not been checked
 
