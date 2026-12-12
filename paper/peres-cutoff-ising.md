@@ -2,12 +2,16 @@
 
 Shuo Zhang ([ORCID 0009-0001-3612-7703](https://orcid.org/0009-0001-3612-7703)), with Claude (Anthropic), GPT (OpenAI) and Gemini (Google); see the contribution statement before the references.
 
-> **Status (12 December 2026): proof draft with a verification record — not a peer-reviewed result.**
-> The proof was written by an AI system (GPT-6.3 Astra, OpenAI). Its core argument (Sections 4–7) and its reductions were checked in **three independent reviews by two non-author vendors**: one by Gemini 4 Neon (Google) and two by Claude (Anthropic). Each reviewer worked without the others' reports, and each review contained a deliberately planted false claim; all planted claims were caught. Literature searches on the day of release found no earlier proof of the main theorem. A whole-manuscript review of this text has **not** been carried out, the paper has **not** been peer reviewed, and no formal (Lean) verification exists. Appendix A is a new summary of the companion preprint [A] and was not part of these reviews. All constants in the argument are non-constructive, so the window bounds are qualitative. The review reports are in the `verification/` folder of the repository.
+> **Status (12 December 2026, v1.1): complete proof with a verification record — not peer reviewed.**
+> The proof was written by an AI system (GPT-6.3 Astra, OpenAI). Verification, all by reviewers who did not write the text and worked without each other's reports, each review containing a deliberately planted false claim, all of which were caught:
+> (i) the core argument (Sections 4–7) and the reductions, in three reviews by two non-author vendors (one by Gemini 4 Neon, two by Claude);
+> (ii) the whole manuscript including Appendix A, in five segment reviews by fresh GPT-6.3 Astra sessions (Sections 1–3, 4–5, 6–7, 8–9, Appendix A against the companion preprint) and two further reviews by Gemini 4 Neon (Sections 1–3 and 8; Section 3.1 and Appendix A);
+> (iii) a reference check of every cited result against its source, an audit of every hypothesis against the original conjecture (conclusion: the theorem covers Conjecture 1 as formulated), and citation-tracking literature searches (about 460 citing records screened) that found no earlier proof.
+> The whole-manuscript reviews found no gap beyond the planted claims and a few minor points, all corrected in this version. There is no peer review and no formal (Lean) verification. The result depends on two preprints that are not peer reviewed: Pedrotti–Salez [PS] and our companion preprint [A]. All constants are non-constructive, so the window bounds are qualitative. The review reports are in the `verification/` folder of the repository.
 
 ## Abstract
 
-Consider the zero-field ferromagnetic Ising model on a finite vertex-transitive graph with $n$ vertices. If uniform random-scan heat-bath dynamics mixes in $O(n\log n)$ updates, it exhibits worst-case total-variation cutoff with a window of at most order $n$. With rate one at each site the window is bounded. Both the common edge coupling and the degree may vary, and the graph may be disconnected. This gives a proof, subject to the status note above, of Conjecture 1 of Levin, Luczak and Peres in this setting. The reduction to bounded susceptibility uses our companion preprint [A]. We give the relevant argument in Appendix A. The main step is a Poincaré inequality uniform over all transition probabilities. In bounded degree, we first show that the expected number of essential inputs of a spin decays exponentially. Integrating out one site's update history then gives a local likelihood ratio. An orthogonality argument turns these ratios into a reverse Poincaré inequality with a decaying coefficient, which can be absorbed in the variance identity. In high degree a direct squared-gradient estimate suffices. We conclude with the local window theorem of Pedrotti and Salez.
+Consider the zero-field ferromagnetic Ising model on a finite vertex-transitive graph with $n$ vertices. If uniform random-scan heat-bath dynamics mixes in $O(n\log n)$ updates, it exhibits worst-case total-variation cutoff with a window of at most order $n$. With rate one at each site the window is bounded. Both the common edge coupling and the degree may vary, and the graph may be disconnected. This proves Conjecture 1 of Levin, Luczak and Peres in this setting. The reduction to bounded susceptibility uses our companion preprint [A]. We give the relevant argument in Appendix A. The main step is a Poincaré inequality uniform over all transition probabilities. In bounded degree, we first show that the expected number of essential inputs of a spin decays exponentially. Integrating out one site's update history then gives a local likelihood ratio. An orthogonality argument turns these ratios into a reverse Poincaré inequality with a decaying coefficient, which can be absorbed in the variance identity. In high degree a direct squared-gradient estimate suffices. We conclude with the local window theorem of Pedrotti and Salez.
 
 ## 1. Introduction and main result
 
@@ -74,7 +78,7 @@ $$
 $$
 The derivative of $P_{t-s}[(P_s f)^2]$ is $-2P_{t-s}\Gamma(P_s f)$. Integration gives the first formula and expansion of the squares gives the second.
 
-For probability measures $\mu,\nu$, let $\|\mu-\nu\|_{\rm TV}=\max_A|\mu(A)-\nu(A)|$. Set $d_x(t)=\|\delta_xP_t-\pi\|_{\rm TV}$, $d_*(t)=\max_x d_x(t)$, $t_x(a)=\inf\{t\ge0:d_x(t)\le a\}$, and $t_*(a)=\max_x t_x(a)$. Write $d_{\rm d}(k),t_{\rm d}(a)$ for the corresponding worst quantities with $T^k$, $k$ a nonnegative integer. Distances are nonincreasing by contraction. Cutoff means that the ratio of the mixing times at any two fixed levels in $(0,1)$ tends to one. A window $w_n=o(b_n)$ about $b_n\to\infty$ means that each such quantile differs from $b_n$ by $O_a(w_n)$, equivalently the distances at $b_n\pm Cw_n$ tend to the respective extremes in the iterated limit $n\to\infty$, $C\to\infty$ (using upper and lower limits and integer rounding as appropriate). This equivalence follows by testing the two distances at levels $a$ and $1-a$ and using monotonicity.
+For probability measures $\mu,\nu$, let $\|\mu-\nu\|_{\rm TV}=\max_A|\mu(A)-\nu(A)|$. Set $d_x(t)=\|\delta_xP_t-\pi\|_{\rm TV}$, $d_*(t)=\max_x d_x(t)$, $t_x(a)=\inf\{t\ge0:d_x(t)\le a\}$, and $t_*(a)=\max_x t_x(a)$. Write $d_{\rm d}(k),t_{\rm d}(a)$ for the corresponding worst quantities with $T^k$, $k$ a nonnegative integer. Distances are nonincreasing by contraction. Cutoff means that the ratio of the mixing times at any two fixed levels in $(0,1)$ tends to one. A window $w_n=o(b_n)$ about $b_n\to\infty$ means that each such quantile differs from $b_n$ by $O_a(w_n)$, equivalently the distances at $b_n\pm Cw_n$ tend to the respective extremes in the iterated limit $n\to\infty$, $C\to\infty$ (using upper and lower limits and integer rounding as appropriate). This equivalence follows by testing the two distances at levels $a$ and $1-a$ and using monotonicity; in discrete time it requires $\liminf_n w_n>0$, since otherwise rounding only gives $O_a(w_n+1)$. The discrete window used below is $w_n=n$.
 
 Use independent rate-one Poisson clocks and independent uniform $[0,1]$ marks. At a ring of $i$ write plus if the mark is at most $p_i$. Using these same random variables from every starting state defines an order-preserving random map $F_t$ because each $p_i$ is increasing. Denote the extreme configurations by $+$ and $-$. At any vertex $o$, transitivity, order and spin reversal give
 $$
@@ -447,7 +451,7 @@ $$
  1-16C_P e^{2t}/n\le d_*(t)\le nq_G(t)\le nC_0e^{-c_0t}.
 \tag{8.1}
 $$
-For the upper bound draw an initial configuration from $\pi$ independently of the clocks and marks. Couple this stationary process and the process from any given start between the extreme chains, and sum the extreme disagreement probabilities over vertices. In particular for each fixed $0<a<1$,
+Here $C_0,c_0$ are from Proposition 4.2, which needs only $\chi\le\bar\chi$ and $\beta d\le B$ and so holds for all degrees. For the upper bound draw an initial configuration from $\pi$ independently of the clocks and marks. Couple this stationary process and the process from any given start between the extreme chains, and sum the extreme disagreement probabilities over vertices. In particular for each fixed $0<a<1$,
 $$
  \tfrac12\log n-O_a(1)\le t_*(a)\le O_a(\log n).
 \tag{8.2}
@@ -475,7 +479,7 @@ There is no need to identify a worst start. For any fixed $a$, choose $\varepsil
 
 ### 8.3. Returning to uniform random scan
 
-Chen and Saloff-Coste [CSC, Definition 2.1 and Theorem 3.5] consider a family of irreducible positive recurrent kernels $K_n$ and fixed $0<\delta<1$. For $b_n\to\infty$ and $0<w_n=o(b_n)$, worst total-variation cutoff of $\delta I+(1-\delta)K_n$ at $(b_n,w_n)$ is equivalent to cutoff of $\exp[s(K_n-I)]$ at $((1-\delta)b_n,w_n)$. We use the convention (center, window).
+Chen and Saloff-Coste [CSC, Definition 2.1 and Theorem 3.5] consider a family of irreducible positive recurrent kernels $K_n$ and fixed $0<\delta<1$. For $b_n\to\infty$ and $0<w_n=o(b_n)$, worst total-variation cutoff of $\delta I+(1-\delta)K_n$ at $(b_n,w_n)$ is equivalent to cutoff of $\exp[s(K_n-I)]$ at $((1-\delta)b_n,w_n)$. We use the convention (center, window). The condition $\sqrt{b_n}=O(w_n)$ checked below is not a hypothesis of the theorem; it records that the window is not below the Poisson/binomial fluctuation scale of the number of updates, so no information is lost in the clock change.
 
 Fix $0<\delta<p$ uniformly. The inequality $c_i(x)\le1-p$ gives $T(x,x)=1-n^{-1}\sum_i c_i(x)\ge p$, so $K_n=(T-\delta I)/(1-\delta)$ is stochastic. It retains all single-flip edges, is finite, irreducible and positive recurrent, and preserves $\pi$. Now
 $$
@@ -513,7 +517,7 @@ Indeed the distance is exactly $e^{-\rho t}$ times the independent-spin distance
 
 ### 9.3. A switch controlling many rates
 
-Consider the following continuous-time switch example (T7), with time scaled so the ordinary sites have rates of order one. There are $n$ ordinary fair spins of refresh rate $1/2$, $m=\lfloor\sqrt n\rfloor$ controlled fair spins, and a two-state switch. The switch jumps from slow to fast at rate $u=1/(16\log m)$ and back at rate $v=n^{1/4}$. Each controlled spin refreshes at rate $1/32$ in the slow state and $n/(4m)$ in the fast state. Conditional on the switch path all spin clocks are independent. The product of fair spins and the switch law with fast mass $u/(u+v)$ is reversible by detailed balance.
+Consider the following continuous-time switch example, with time scaled so the ordinary sites have rates of order one. There are $n$ ordinary fair spins of refresh rate $1/2$, $m=\lfloor\sqrt n\rfloor$ controlled fair spins, and a two-state switch. The switch jumps from slow to fast at rate $u=1/(16\log m)$ and back at rate $v=n^{1/4}$. Each controlled spin refreshes at rate $1/32$ in the slow state and $n/(4m)$ in the fast state. Conditional on the switch path all spin clocks are independent. The product of fair spins and the switch law with fast mass $u/(u+v)$ is reversible by detailed balance.
 
 A change of the switch alone affects $m$ rates. For fixed $t>0$ from the slow state the probability of any switch by $t$ is $o(1)$. From the fast state, with probability $1-o(1)$ there is no exit during the first $\eta=m(\log n)^2/n=o(1)$ units, since $v\eta=o(1)$. On that event the expected number of controlled sites still untouched at $\eta$ is $m e^{-(\log n)^2/4}=o(1)$. From initially positive controlled spins the two expected controlled magnetizations at $t$ thus differ by $m(e^{-t/32}+o(1))$. Any coupling has expected Hamming distance at least half that difference. A single changed coordinate has no uniform finite-time influence bound of the kind proved in §5.
 
@@ -525,7 +529,7 @@ If $\chi\to\infty$, (1.2) with uniform $C_P$ is impossible by taking $t\to\infty
 $$
  \chi\ge1+\sum_{r=1}^R 4\cdot3^{r-1}(\tanh\beta)^r .
 $$
-This diverges for any fixed $3\tanh\beta>1$. In particular positivity of the heat-bath probabilities and bounded degree alone cannot ensure uniform forgetting as in §4, since §§5–7 would then give a uniform $C_P$.
+This diverges for any fixed $3\tanh\beta>1$. In particular positivity of the heat-bath probabilities and bounded degree alone cannot ensure uniform forgetting as in §4. Indeed, uniform forgetting $q_G(t)\le C_0e^{-c_0t}$ would give $\tfrac12e^{-\lambda t}\le d_*(t)\le nq_G(t)\le nC_0e^{-c_0t}$ for the gap $\lambda$ of $-L$, hence $\lambda\ge c_0$ on letting $t\to\infty$ on each graph, while the Rayleigh quotient of $S$ gives $\lambda\le1/\chi\to0$.
 
 ## Contributions and acknowledgements
 
@@ -534,13 +538,14 @@ The research was directed by the human author, who chose the problem, set the re
 - **GPT-6.3 Astra (OpenAI)** produced the main proof chain: single-site forgetting from the log-Sobolev inequality by the entropy variational argument (Section 4), the second-moment recursion for essential variables on finite graphs (Section 5), the local likelihood ratio and the reverse Poincaré inequality (Section 6), the absorption argument (Section 7) and the assembly of the cutoff argument (Section 8). It also wrote the first full draft of this manuscript.
 - **GPT-6.2 Astra (OpenAI)** produced the high-degree case (Section 3).
 - **Claude (Anthropic; Opus 5.5)** decomposed the problem, formulated the intermediate targets that steered the attack (bounded dynamic magnetization variance for all initial states, the fixed-time influence contraction on local limits, and the gradient-commutation target), coordinated the work, carried out two of the three independent reviews of the core argument and the reviews of Sections 3 and 5, ran the numerical checks, and prepared the release.
-- **Gemini 4 Neon (Google)** carried out the third independent review of the core argument (Sections 6–7).
+- **Gemini 4 Neon (Google)** carried out the third independent review of the core argument (Sections 6–7) and two whole-manuscript segment reviews (Sections 1–3 and 8; Appendix A).
+- **Fresh GPT-6.3 Astra sessions**, without the authoring context, carried out the five segment reviews of the whole manuscript, the reference check and hypothesis audit, and the citation-tracking search.
 
 Appendix A summarizes the companion preprint [A] by the same team, which is not peer reviewed. We thank the authors of [PS] and [BD], whose results are the external inputs of the argument.
 
 ## References
 
-- **[A]** S. Zhang (with Claude, GPT and Gemini). *Relaxation time and mixing time of Ising Glauber dynamics on vertex-transitive graphs*. Companion preprint on LPW §26.1, Question 4, version 1.2, not peer reviewed. [Concept DOI 10.5281/zenodo.25030288](https://doi.org/10.5281/zenodo.25030288). All section and result numbers refer to the version 1.2 manuscript.
+- **[A]** S. Zhang (with Claude, GPT and Gemini). *Relaxation time and mixing time of Ising Glauber dynamics on vertex-transitive graphs*. Companion preprint on LPW §26.1, Question 4, version 1.2, not peer reviewed. [Version 1.2 DOI 10.5281/zenodo.25063356](https://doi.org/10.5281/zenodo.25063356) (concept DOI [10.5281/zenodo.25030288](https://doi.org/10.5281/zenodo.25030288)). All section and result numbers refer to the version 1.2 manuscript.
 - **[BD]** R. Bauerschmidt and B. Dagallier. [Log-Sobolev inequality for near critical Ising models](https://arxiv.org/pdf/2202.02301). arXiv:2202.02301.
 - **[CCR]** J.-R. Chazottes, P. Collet and F. Redig. [Evolution of concentration under lattice spin-flip dynamics](https://arxiv.org/pdf/2103.08264). arXiv:2103.08264.
 - **[CSC]** G.-Y. Chen and L. Saloff-Coste. [Comparison of cutoffs between lazy walks and Markovian semigroups](https://arxiv.org/pdf/1304.4587). arXiv:1304.4587.
@@ -600,7 +605,7 @@ $$
 $$
 where the child fields include the indicated constant shifts. For $u=\tanh a$, $F'=\tau(1-u^2)/(1-\tau^2u^2)\ge0$ and $|F''|\le2F'$ since $|u|(1-\tau^2)\le1-\tau^2u^2$.
 
-Iterate until the vertex sets are singletons, obtaining a finite tree. At a node $v$ let $z_v$ be its site and $w_v$ the product of $F'$ along the path from the root, evaluated at the child of each edge, with root weight one. Differentiating the recursion once gives $\partial_z\Theta_x=\sum_{v:z_v=z}w_v$. Differentiating twice gives a sum over nonroot nodes of $w_{\rm parent} F''(\Theta_v)\partial_i\Theta_v\partial_j\Theta_v$, because the direct field terms are affine. Derivatives at missing sites are zero. The absolute sum is at most $2\sum_z\Sigma_{zi}\Sigma_{zj}\partial_z\Theta_x$ by the first derivative bound in every subtree. Finally the first and second derivatives of $(1+\tanh a)/2$ are bounded in absolute value by $1/2$ and $1$. The extra product $\Sigma_{xi}\Sigma_{xj}$ is the $z=x$ term in the sum of (A.3). This proves (A.3), also when $i=j$.
+Iterate until the current site has no remaining free neighbor (possibly $r=0$ before the vertex set is a singleton); each level strictly shrinks the vertex set, so this gives a finite tree of depth less than $|W|$. At a node $v$ let $z_v$ be its site and $w_v$ the product of $F'$ along the path from the root, evaluated at the child of each edge, with root weight one. Differentiating the recursion once gives $\partial_z\Theta_x=\sum_{v:z_v=z}w_v$. Differentiating twice gives a sum over nonroot nodes of $w_{\rm parent} F''(\Theta_v)\partial_i\Theta_v\partial_j\Theta_v$, because the direct field terms are affine. Derivatives at missing sites are zero. The absolute sum is at most $2\sum_z\Sigma_{zi}\Sigma_{zj}\partial_z\Theta_x$ by the first derivative bound in every subtree. Finally the first and second derivatives of $(1+\tanh a)/2$ are bounded in absolute value by $1/2$ and $1$. The extra product $\Sigma_{xi}\Sigma_{xj}$ is the $z=x$ term in the sum of (A.3). This proves (A.3), also when $i=j$.
 
 ### A.3. The pinning chain ([A, §11])
 

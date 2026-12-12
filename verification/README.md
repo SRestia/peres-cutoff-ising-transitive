@@ -14,4 +14,20 @@ Author of the core argument: OpenAI (GPT-6.3 Astra). Reviews: **two non-author v
 | `review_short_time_gradient_claude.md` | Claude Opus 5.5 | Short-time gradient bound used in Section 7 | Holds | Caught |
 | `novelty_search.md`, `novelty_search_release_day.md` | GPT-6.3 Astra (web) | Prior work, two passes on 12 December 2026 | No earlier proof of the main theorem found | — |
 
-Not done: a whole-manuscript review of the final text, peer review, and formal verification.
+## Whole-manuscript review and checklist (12 December 2026, version 1.1)
+
+The final text was then reviewed segment by segment, with a planted false claim in each review ([list](planted_claims_whole_manuscript.md)). Under the project's rule for this stage, separate sessions of one vendor without the authoring context count as independent reviewers.
+
+| File | Reviewer | Scope | Verdict | Planted claim |
+|---|---|---|---|---|
+| `review_whole_S1_gpt63.md` | fresh GPT-6.3 Astra session | Abstract, §§1–3 | Holds; 1 minor point (discrete window definition), fixed | Caught |
+| `review_whole_S2_gpt63.md` | fresh GPT-6.3 Astra session | §§4–5 | Holds; nothing beyond the planted claim | Caught |
+| `review_whole_S3_gpt63.md` | fresh GPT-6.3 Astra session | §§6–7 | Holds; nothing beyond the planted claim | Caught |
+| `review_whole_S4_gpt63.md` | fresh GPT-6.3 Astra session | §§8–9, consistency of abstract and Theorem 1.1 | Holds; 2 minor points (§9.4 justification, a stray label), fixed | Caught |
+| `review_whole_S5_gpt63.md` | fresh GPT-6.3 Astra session | Appendix A, against the companion preprint v1.2 | Holds and matches the companion; 1 minor point (termination of the computation tree), fixed | Caught |
+| `review_whole_neonA_gemini.md` | Gemini 4 Neon | Abstract, §§1–3, §8 | Holds; 2 minor points (degree scope of Prop. 4.2 in §8.1, a remark on [CSC]), fixed | Caught |
+| `review_whole_neonB_gemini.md` | Gemini 4 Neon | §3.1 and Appendix A | Holds; nothing beyond the planted claims | Caught (both) |
+| `reference_check_and_hypothesis_audit.md` | fresh GPT-6.3 Astra session (web) | Every cited result against its source; every hypothesis against the original conjecture | No mismatched citations; the theorem covers Conjecture 1 as formulated; asked for a version DOI of [A], added | — |
+| `novelty_search_citation_tracking.md` | fresh GPT-6.3 Astra session (web) | Citations of LLP, Lubetzky–Sly, Salez, Pedrotti–Salez, Bauerschmidt–Dagallier (Semantic Scholar, OpenAlex; ~460 records) | No earlier proof found | — |
+
+Not done: peer review and formal (Lean) verification. The result depends on two preprints that are not peer reviewed: Pedrotti–Salez (arXiv 2607.05345) and the companion preprint (DOI 10.5281/zenodo.25063356).
