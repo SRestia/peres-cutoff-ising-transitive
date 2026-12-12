@@ -2,12 +2,12 @@
 
 Shuo Zhang ([ORCID 0009-0001-3612-7703](https://orcid.org/0009-0001-3612-7703)), with Claude (Anthropic), GPT (OpenAI) and Gemini (Google); see the contribution statement before the references.
 
-> **Status (12 December 2026, v1.1): complete proof with a verification record — not peer reviewed.**
+> **Status (12 December 2026, v1.2): complete proof with a verification record — not peer reviewed.**
 > The proof was written by an AI system (GPT-6.3 Astra, OpenAI). Verification, all by reviewers who did not write the text and worked without each other's reports, each review containing a deliberately planted false claim, all of which were caught:
 > (i) the core argument (Sections 4–7) and the reductions, in three reviews by two non-author vendors (one by Gemini 4 Neon, two by Claude);
 > (ii) the whole manuscript including Appendix A, in five segment reviews by fresh GPT-6.3 Astra sessions (Sections 1–3, 4–5, 6–7, 8–9, Appendix A against the companion preprint) and two further reviews by Gemini 4 Neon (Sections 1–3 and 8; Section 3.1 and Appendix A);
 > (iii) a reference check of every cited result against its source, an audit of every hypothesis against the original conjecture (conclusion: the theorem covers Conjecture 1 as formulated), and citation-tracking literature searches (about 460 citing records screened) that found no earlier proof.
-> The whole-manuscript reviews found no gap beyond the planted claims and a few minor points, all corrected in this version. There is no peer review and no formal (Lean) verification. The result depends on two preprints that are not peer reviewed: Pedrotti–Salez [PS] and our companion preprint [A]. All constants are non-constructive, so the window bounds are qualitative. The review reports are in the `verification/` folder of the repository.
+> The whole-manuscript reviews found no gap beyond the planted claims and a few minor points, all corrected in this version. There is no peer review and no formal (Lean) verification. The only unrefereed input is our companion preprint [A]: the special case of the Pedrotti–Salez theorem [PS] that is used is proved in Appendix B, written by GPT-6.3 Astra and checked by a separate session whose copy contained a planted false constant, which was caught. All constants are non-constructive, so the window bounds are qualitative. The review reports are in the `verification/` folder of the repository.
 
 ## Abstract
 
@@ -460,7 +460,7 @@ This proof of divergence applies equally to large degrees. It needs no precise e
 
 ### 8.2. A constant continuous-time window
 
-We state the finite-state form of [PS, Theorem 1, (4)–(7)]. For a continuous-time Markov semigroup with invariant law $\pi$, initial law $\mu_0$, $\mu_t=\mu_0P_t\ll\pi$ for $t>0$ and convergence to $\pi$ in total variation, let
+We use the finite-state form of [PS, Theorem 1, (4)–(7)]. To keep the argument independent of that preprint, the special case needed here is proved in Appendix B (Proposition B.1 and Corollary B.5). For a continuous-time Markov semigroup with invariant law $\pi$, initial law $\mu_0$, $\mu_t=\mu_0P_t\ll\pi$ for $t>0$ and convergence to $\pi$ in total variation, let
 $$
  \gamma(\mu)=\sup\{\gamma\ge0:\ \gamma\operatorname{Var}_\mu f\le\mu\Gamma f
                           \text{ for all real }f\},\qquad
@@ -535,7 +535,7 @@ This diverges for any fixed $3\tanh\beta>1$. In particular positivity of the hea
 
 The research was directed by the human author, who chose the problem, set the research process and its acceptance standards, and made the strategic decisions. The mathematics was produced by AI systems, as follows.
 
-- **GPT-6.3 Astra (OpenAI)** produced the main proof chain: single-site forgetting from the log-Sobolev inequality by the entropy variational argument (Section 4), the second-moment recursion for essential variables on finite graphs (Section 5), the local likelihood ratio and the reverse Poincaré inequality (Section 6), the absorption argument (Section 7) and the assembly of the cutoff argument (Section 8). It also wrote the first full draft of this manuscript.
+- **GPT-6.3 Astra (OpenAI)** produced the main proof chain: single-site forgetting from the log-Sobolev inequality by the entropy variational argument (Section 4), the second-moment recursion for essential variables on finite graphs (Section 5), the local likelihood ratio and the reverse Poincaré inequality (Section 6), the absorption argument (Section 7) and the assembly of the cutoff argument (Section 8). It also wrote the first full draft of this manuscript and Appendix B.
 - **GPT-6.2 Astra (OpenAI)** produced the high-degree case (Section 3).
 - **Claude (Anthropic; Opus 5.5)** decomposed the problem, formulated the intermediate targets that steered the attack (bounded dynamic magnetization variance for all initial states, the fixed-time influence contraction on local limits, and the gradient-commutation target), coordinated the work, carried out two of the three independent reviews of the core argument and the reviews of Sections 3 and 5, ran the numerical checks, and prepared the release.
 - **Gemini 4 Neon (Google)** carried out the third independent review of the core argument (Sections 6–7) and two whole-manuscript segment reviews (Sections 1–3 and 8; Appendix A).
@@ -704,3 +704,66 @@ $$
  d_{\rm d}(r)\ge d_*(2r/n)-(2/e)^r\ge3/8-(2/e)^r>1/4
 $$
 eventually. In particular $t_{\rm d}(1/4)\ge n k\log(2\chi)/2$. Along any subsequence with $\chi\to\infty$ the continuous lower bound divided by $\log n$ and the discrete one divided by $n\log n$ both diverge. This contradicts either fast-mixing assumption and proves the required direction of Input A. $\square$
+
+## Appendix B. A finite-state local window theorem
+
+This appendix proves the special case of [PS, Theorem 1] used in §8.2, so that the argument does not depend on that preprint. The proof is self-contained and does not use reversibility.
+
+Let $\Omega$ be finite and $L f(y)=\sum_{z}q(y,z)(f(z)-f(y))$ the generator of an irreducible continuous-time chain with stationary law $\pi$ of full support. Put $P_t=e^{tL}$ and $\Gamma f=\frac12L(f^2)-fLf=\frac12\sum_z q(\cdot,z)(f(z)-f(\cdot))^2$. For a probability measure $\mu$ let $\gamma(\mu)=\sup\{\gamma\ge0:\gamma\operatorname{Var}_\mu f\le\mu(\Gamma f)\text{ for all real }f\}$. Fix $x\in\Omega$ and write $\mu_t=\delta_xP_t$, $d_x(t)=\|\mu_t-\pi\|_{\rm TV}$, $t_x(a)=\inf\{t\ge0:d_x(t)\le a\}$ and $\gamma_\star=\inf_{t>0}\gamma(\mu_t)$.
+
+**Proposition B.1.** If $\gamma_\star>0$, then for every $0<\varepsilon\le1/2$,
+$$
+ t_x(\varepsilon)-t_x(1-\varepsilon)\le\frac{3}{2\gamma_\star}\log\frac1\varepsilon .
+$$
+
+**Lemma B.2.** $\|\mu-\nu\|_{\rm TV}=\frac12\sum_y|\mu(y)-\nu(y)|=1-\sum_y\min\{\mu(y),\nu(y)\}$. The function $d_x$ is continuous, nonincreasing and tends to zero, so $t_x(a)<\infty$ and $d_x(t_x(a))\le a$ for $a\in(0,1)$.
+
+*Proof.* The positive and negative parts of $\mu-\nu$ have equal mass, which gives the first two expressions, and $\min\{u,v\}=\frac12(u+v-|u-v|)$ gives the third. For a Markov kernel $K$, $\|\mu K-\nu K\|_{\rm TV}\le\|\mu-\nu\|_{\rm TV}$ by the triangle inequality, so $d_x(t+u)=\|\mu_tP_u-\pi P_u\|_{\rm TV}\le d_x(t)$. Continuity follows from continuity of $t\mapsto e^{tL}$, and $d_x(t)\to0$ is the convergence theorem for finite irreducible chains. Hence $\{t:d_x(t)\le a\}$ is a nonempty closed half-line. $\square$
+
+**Lemma B.3.** If $\gamma(\mu_r)\ge g>0$ for all $r>0$, then for $0\le s\le t$ and real $f$,
+$$
+ \operatorname{Var}_{\mu_s}(P_{t-s}f)\le e^{-2g(t-s)}\operatorname{Var}_{\mu_t}f,
+ \qquad
+ \operatorname{Var}_\pi(P_{t-s}f)\le e^{-2g(t-s)}\operatorname{Var}_\pi f .
+\tag{B.1}
+$$
+
+*Proof.* The set of admissible constants in the definition of $\gamma(\mu)$ is closed, so $\mu(\Gamma h)\ge g\operatorname{Var}_\mu h$ for all $h$ when $\gamma(\mu)\ge g$. Fix $t,f$ and put $h_r=P_{t-r}f$, $V(r)=\operatorname{Var}_{\mu_r}h_r$ for $0\le r\le t$. Since $\frac{d}{dr}\mu_r=\mu_rL$, $\frac{d}{dr}h_r=-Lh_r$ and $\mu_rh_r=\mu_tf$ is constant,
+$$
+ V'(r)=\mu_rL(h_r^2)-2\mu_r(h_rLh_r)=2\mu_r(\Gamma h_r)\ge2gV(r)\qquad(0<r<t).
+$$
+Thus $e^{-2gr}V(r)$ is nondecreasing on $(0,t]$, and by continuity on $[0,t]$; this is the first inequality. Applying it on $[r,r+u]$ and letting $r\to\infty$, using $\mu_r\to\pi$, gives the second. $\square$
+
+**Lemma B.4.** If $d=\|\mu-\nu\|_{\rm TV}<1$, then for every real $h$,
+$$
+ |\mu h-\nu h|\le\sqrt{\frac{d}{1-d}}\Big(\sqrt{\operatorname{Var}_\mu h}+\sqrt{\operatorname{Var}_\nu h}\Big).
+\tag{B.2}
+$$
+
+*Proof.* The case $d=0$ is trivial. Otherwise let $\alpha=1-d$ and $\rho=\min\{\mu,\nu\}/\alpha$, a probability measure by Lemma B.2. Then $\mu=\alpha\rho+d\mu'$ and $\nu=\alpha\rho+d\nu'$ for probability measures $\mu',\nu'$. Expanding, $\operatorname{Var}_\mu h=\alpha\operatorname{Var}_\rho h+d\operatorname{Var}_{\mu'}h+\alpha d(\rho h-\mu'h)^2\ge\alpha d(\rho h-\mu'h)^2$. Since $\mu h-\rho h=d(\mu'h-\rho h)$, we get $|\mu h-\rho h|\le\sqrt{d/\alpha}\,\sqrt{\operatorname{Var}_\mu h}$, and likewise for $\nu$. Add the two bounds. $\square$
+
+*Proof of Proposition B.1.* If $|\Omega|=1$, then $d_x\equiv0$, all mixing times vanish and there is nothing to prove (with $1/\infty=0$). Otherwise $\gamma_\star<\infty$: for nonconstant $f$, $\operatorname{Var}_{\mu_r}f>0$ for large $r$, so $\gamma_\star\le\mu_r(\Gamma f)/\operatorname{Var}_{\mu_r}f$. Take $g=\gamma_\star$ in Lemma B.3. We first show that for $0\le s\le t$,
+$$
+ d_x(t)\le e^{-\gamma_\star(t-s)}\sqrt{\frac{d_x(s)}{1-d_x(s)}} .
+\tag{B.3}
+$$
+Note $d_x(s)\le d_x(0)=1-\pi(x)<1$. For $A\subseteq\Omega$ put $h=P_{t-s}\mathbf 1_A$, so $\mu_sh=\mu_t(A)$ and $\pi h=\pi(A)$. Lemma B.4 for $\mu_s,\pi$ followed by (B.1) gives
+$$
+ |\mu_t(A)-\pi(A)|\le e^{-\gamma_\star(t-s)}\sqrt{\frac{d_x(s)}{1-d_x(s)}}\Big(\sqrt{\operatorname{Var}_{\mu_t}\mathbf 1_A}+\sqrt{\operatorname{Var}_\pi\mathbf 1_A}\Big),
+$$
+and each variance of an indicator is at most $1/4$. Maximizing over $A$ gives (B.3).
+
+For $\varepsilon=1/2$ the claim is trivial. For $0<\varepsilon<1/2$ let $s=t_x(1-\varepsilon)$ and $u=\frac{3}{2\gamma_\star}\log\frac1\varepsilon$. By Lemma B.2, $d_x(s)\le1-\varepsilon$, including when $s=0$. By (B.3),
+$$
+ d_x(s+u)\le\varepsilon^{3/2}\sqrt{\frac{1-\varepsilon}{\varepsilon}}=\varepsilon\sqrt{1-\varepsilon}\le\varepsilon ,
+$$
+so $t_x(\varepsilon)\le s+u$. $\square$
+
+**Corollary B.5.** If $0<C<\infty$ and $\gamma(\delta_xP_t)\ge1/C$ for all $x$ and $t>0$, then with $t_*(a)=\max_xt_x(a)$,
+$$
+ t_*(\varepsilon)-t_*(1-\varepsilon)\le\frac{3C}{2}\log\frac1\varepsilon\qquad(0<\varepsilon\le1/2).
+$$
+
+*Proof.* For each $x$, Proposition B.1 gives $t_x(\varepsilon)\le t_x(1-\varepsilon)+\frac{3C}2\log\frac1\varepsilon\le t_*(1-\varepsilon)+\frac{3C}2\log\frac1\varepsilon$. Maximize over $x$. $\square$
+
+In §8.2, (1.2) gives $\gamma(\delta_xP_t)\ge C_P^{-1}$ for all $x,t$, and Corollary B.5 with $C=C_P$ is (8.3).

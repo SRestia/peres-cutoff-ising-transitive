@@ -1,6 +1,6 @@
 # Cutoff for fast-mixing Ising heat-bath dynamics on vertex-transitive graphs
 
-**Status: complete proof with a verification record (version 1.1). Not peer reviewed.**
+**Status: complete proof with a verification record (version 1.2). Not peer reviewed.**
 
 This repository contains a proof of **Conjecture 1 of Levin, Luczak and Peres** ([arXiv:0712.0790](https://arxiv.org/abs/0712.0790)) for the zero-field ferromagnetic Ising model:
 
@@ -17,7 +17,8 @@ The paper proves worst-case total-variation cutoff, with a window of order n for
 - The whole final manuscript, including Appendix A, was then reviewed in five segments by fresh GPT-6.3 Astra sessions without the authoring context, and Sections 1–3, 8 and Appendix A again by Gemini 4 Neon; each review again contained a planted false claim, and all were caught. Beyond these, the reviews found only minor points, corrected in version 1.1.
 - A reference check of every cited result against its source found no mismatch, and an audit of every hypothesis concluded that the theorem covers Conjecture 1 as originally formulated.
 - Literature searches on the day of release (two passes, plus citation tracking of about 460 records) found no earlier proof of the theorem.
-- **Not done:** peer review and formal (Lean) verification. The result relies on two preprints that are not peer reviewed: Pedrotti–Salez ([arXiv:2607.05345](https://arxiv.org/abs/2607.05345)) and our companion preprint ([DOI 10.5281/zenodo.25063356](https://doi.org/10.5281/zenodo.25063356)).
+- The special case of the Pedrotti–Salez theorem ([arXiv:2607.05345](https://arxiv.org/abs/2607.05345)) used in the last step is proved in Appendix B, so the argument does not depend on that preprint; Appendix B was reviewed separately, again with a planted false claim that was caught.
+- **Not done:** peer review and formal (Lean) verification. The only unrefereed input is our companion preprint ([DOI 10.5281/zenodo.25063356](https://doi.org/10.5281/zenodo.25063356)).
 
 Until it has been independently refereed, please read it as a carefully checked preprint, not an established theorem. Corrections are welcome via GitHub issues.
 

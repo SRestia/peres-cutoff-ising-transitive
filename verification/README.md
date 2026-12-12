@@ -30,4 +30,12 @@ The final text was then reviewed segment by segment, with a planted false claim 
 | `reference_check_and_hypothesis_audit.md` | fresh GPT-6.3 Astra session (web) | Every cited result against its source; every hypothesis against the original conjecture | No mismatched citations; the theorem covers Conjecture 1 as formulated; asked for a version DOI of [A], added | — |
 | `novelty_search_citation_tracking.md` | fresh GPT-6.3 Astra session (web) | Citations of LLP, Lubetzky–Sly, Salez, Pedrotti–Salez, Bauerschmidt–Dagallier (Semantic Scholar, OpenAlex; ~460 records) | No earlier proof found | — |
 
-Not done: peer review and formal (Lean) verification. The result depends on two preprints that are not peer reviewed: Pedrotti–Salez (arXiv 2607.05345) and the companion preprint (DOI 10.5281/zenodo.25063356).
+## Appendix B (version 1.2)
+
+To remove the dependence on the Pedrotti–Salez preprint, the special case of its Theorem 1 used in §8.2 was proved from first principles by a GPT-6.3 Astra session that was told not to consult the original proof (Appendix B). A separate fresh session reviewed it; its copy had the constant 3/2 replaced by 1 (with a false step √(ε(1−ε)) ≤ ε).
+
+| File | Reviewer | Scope | Verdict | Planted claim |
+|---|---|---|---|---|
+| `review_appendix_B_gpt63.md` | fresh GPT-6.3 Astra session | Appendix B | Lemmas correct; the planted constant refuted by an explicit counterexample (seven independent spins) and the correct constant 3/2 recovered; 2 minor conventions, adopted | Caught |
+
+Not done: peer review and formal (Lean) verification. The only unrefereed input is the companion preprint (DOI 10.5281/zenodo.25063356).
