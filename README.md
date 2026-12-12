@@ -8,7 +8,7 @@ This repository contains a proof of **Conjecture 1 of Levin, Luczak and Peres** 
 
 The paper proves worst-case total-variation cutoff, with a window of order n for uniform random scan (bounded window with rate one at each site). Degrees and couplings may vary, and disconnected graphs are handled. All constants are non-constructive, so the window bounds are qualitative.
 
-[Paper (PDF)](paper/peres-cutoff-ising.pdf) · [Markdown](paper/peres-cutoff-ising.md) · [Verification record](verification/README.md) · [Numerical checks](numerics/README.md)
+[Zenodo (DOI 10.5281/zenodo.25114386)](https://doi.org/10.5281/zenodo.25114386) · [Paper (PDF)](paper/peres-cutoff-ising.pdf) · [Markdown](paper/peres-cutoff-ising.md) · [Verification record](verification/README.md) · [Numerical checks](numerics/README.md)
 
 ## What has and has not been checked
 
@@ -38,3 +38,7 @@ Until it has been independently refereed, please read it as a carefully checked 
 | **GPT** (OpenAI; GPT-6.3 Astra, GPT-6.2 Astra) | The main proof chain (Sections 4–8) and the first full draft (6.3); the high-degree case (6.2) |
 | **Claude** (Anthropic; Opus 5.5) | Problem decomposition and the intermediate targets that steered the attack, coordination, two of the three independent reviews of the core argument, the reviews of Sections 3 and 5, numerical checks, and the release |
 | **Gemini** (Google; Gemini 4 Neon) | The third independent review of the core argument; two whole-manuscript segment reviews |
+
+## How to cite
+
+Shuo Zhang, *Cutoff for fast-mixing Ising heat-bath dynamics on vertex-transitive graphs*, preprint, version 1.2, Zenodo, 2026. [doi:10.5281/zenodo.25114386](https://doi.org/10.5281/zenodo.25114386) (all versions: [doi:10.5281/zenodo.25114385](https://doi.org/10.5281/zenodo.25114385)).
