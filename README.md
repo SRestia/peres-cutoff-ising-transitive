@@ -1,8 +1,10 @@
-# Cutoff for fast-mixing Ising heat-bath dynamics on vertex-transitive graphs
+# Cutoff for fast-mixing Ising heat-bath dynamics on vertex-transitive graphs (Pure)
 
 **Status: complete proof with a verification record (version 1.2). Not peer reviewed.**
 
 > [Project difficulty · v2](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md)　 5-medium ── **92.1** ── 5-high　 ·　 Near the 94 boundary · filed under **5-medium**
+
+We mark a solution **Pure** when our own original arguments resolve the central difficulty, the proof covers the full question, and our literature search found no earlier solution of the same scope.
 
 This repository contains a proof of **Conjecture 1 of Levin, Luczak and Peres** ([arXiv:0712.0790](https://arxiv.org/abs/0712.0790)) for the zero-field ferromagnetic Ising model:
 
