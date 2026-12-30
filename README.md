@@ -2,6 +2,8 @@
 
 **Status: complete proof with a verification record (version 1.2). Not peer reviewed.**
 
+> [Project difficulty · v2](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md)　 5-medium ── **92.1** ── 5-high　 ·　 Near the 94 boundary · filed under **5-medium**
+
 This repository contains a proof of **Conjecture 1 of Levin, Luczak and Peres** ([arXiv:0712.0790](https://arxiv.org/abs/0712.0790)) for the zero-field ferromagnetic Ising model:
 
 > Let (G_n) be finite vertex-transitive graphs. If the heat-bath Glauber dynamics on G_n has t_mix = O(n log n), then it exhibits cutoff.
@@ -44,6 +46,12 @@ Until it has been independently refereed, please read it as a carefully checked 
 Shuo Zhang, *Cutoff for fast-mixing Ising heat-bath dynamics on vertex-transitive graphs*, preprint, version 1.2, Zenodo, 2026. [doi:10.5281/zenodo.25114386](https://doi.org/10.5281/zenodo.25114386) (all versions: [doi:10.5281/zenodo.25114385](https://doi.org/10.5281/zenodo.25114385)).
 
 ## Difficulty in our project
+
+**[v2 · S13](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md#收藏册怎样读) · 2026-12-30**　**92.1 · 5-medium** · Claude 92.3 · GPT 91.9. Within two points of the 94 boundary.
+
+The rating estimates the difficulty of the full original problem before a solution. It does not certify the proof or establish priority. Scores on the two scales are not directly comparable.
+
+### Original rating and scale (v1, historical)
 
 In our project this problem is rated **94/120, layer 5-high**.
 
